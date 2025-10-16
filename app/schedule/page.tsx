@@ -13,15 +13,17 @@
 'use client';
 
 import { useState } from 'react';
+import { startOfWeek } from 'date-fns';
 import { MOCK_DOCTORS } from '@/data/mockData';
 import type { CalendarView } from '@/types';
 
 // TODO: Import your components here
-// import { ScheduleView } from '@/components/ScheduleView';
+import { ScheduleView } from '@/components/ScheduleView';
 
 export default function SchedulePage() {
   const [selectedDoctorId, setSelectedDoctorId] = useState<string>(MOCK_DOCTORS[0].id);
-  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+  // Default selected date to the Monday of the current week so mock appointments are visible
+  const [selectedDate, setSelectedDate] = useState<Date>(startOfWeek(new Date(), { weekStartsOn: 1 }));
   const [view, setView] = useState<CalendarView>('day');
 
   return (
@@ -55,8 +57,6 @@ export default function SchedulePage() {
           </div>
         </div>
 
-        {/* TODO: Uncomment and use when ScheduleView is implemented */}
-        {/*
         <ScheduleView
           selectedDoctorId={selectedDoctorId}
           selectedDate={selectedDate}
@@ -65,7 +65,6 @@ export default function SchedulePage() {
           onDateChange={setSelectedDate}
           onViewChange={setView}
         />
-        */}
       </div>
     </main>
   );

@@ -12,9 +12,14 @@
  * 6. Handle overlapping appointments
  */
 
-'use client';
+ 'use client';
 
-import type { Appointment, Doctor } from '@/types';
+import type { Appointment, Doctor, PopulatedAppointment } from '@/types';
+import { APPOINTMENT_TYPE_CONFIG } from '@/types';
+import { appointmentService } from '@/services/appointmentService';
+import { DEFAULT_CALENDAR_CONFIG } from '@/types';
+import AppointmentModal from './AppointmentModal';
+import { useState } from 'react';
 
 interface WeekViewProps {
   appointments: Appointment[];
@@ -48,43 +53,83 @@ export function WeekView({ appointments, doctor, weekStartDate }: WeekViewProps)
    * Starting from weekStartDate, create an array of the next 7 days
    */
   function getWeekDays(): Date[] {
-    // TODO: Implement week days generation
-    // Example:
-    // return [
-    //   new Date(weekStartDate), // Monday
-    //   addDays(weekStartDate, 1), // Tuesday
-    //   ...
-    //   addDays(weekStartDate, 6), // Sunday
-    // ];
-    return [];
+    const days: Date[] = [];
+    const start = new Date(weekStartDate);
+    start.setHours(0, 0, 0, 0);
+
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(start);
+      d.setDate(start.getDate() + i);
+      days.push(d);
+    }
+
+    return days;
   }
 
   /**
    * TODO: Generate time slots (same as DayView)
    */
   function generateTimeSlots() {
-    // TODO: Implement (can be same as DayView)
-    return [];
+    const slots = [];
+    const startHour = DEFAULT_CALENDAR_CONFIG.startHour;
+    const endHour = DEFAULT_CALENDAR_CONFIG.endHour;
+    const slotMinutes = DEFAULT_CALENDAR_CONFIG.slotDuration;
+
+    const base = new Date();
+    base.setHours(startHour, 0, 0, 0);
+
+    for (let t = new Date(base); t.getHours() < endHour; t.setMinutes(t.getMinutes() + slotMinutes)) {
+      const s = new Date(t);
+      const e = new Date(t);
+      e.setMinutes(e.getMinutes() + slotMinutes);
+      slots.push({ start: new Date(s), end: new Date(e), label: s.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) });
+    }
+
+    return slots;
   }
 
   /**
    * TODO: Get appointments for a specific day
    */
   function getAppointmentsForDay(date: Date): Appointment[] {
-    // TODO: Filter appointments that fall on this specific day
-    return [];
+    const startOfDay = new Date(date);
+    startOfDay.setHours(0, 0, 0, 0);
+
+    const endOfDay = new Date(date);
+    endOfDay.setHours(23, 59, 59, 999);
+
+    return appointments.filter((apt) => {
+      const aptStart = new Date(apt.startTime);
+      return aptStart >= startOfDay && aptStart <= endOfDay;
+    });
   }
 
   /**
    * TODO: Get appointments for a specific day and time slot
    */
   function getAppointmentsForDayAndSlot(date: Date, slotStart: Date): Appointment[] {
-    // TODO: Filter appointments for this day and time
-    return [];
+    // Create a slot start/time that uses the provided date (day) but the time (hours/minutes)
+    const slotStartForDay = new Date(date);
+    slotStartForDay.setHours(slotStart.getHours(), slotStart.getMinutes(), 0, 0);
+
+    const slotEndForDay = new Date(slotStartForDay);
+    slotEndForDay.setMinutes(slotEndForDay.getMinutes() + DEFAULT_CALENDAR_CONFIG.slotDuration);
+
+    return getAppointmentsForDay(date).filter((apt) => {
+      const aptStart = new Date(apt.startTime);
+      const aptEnd = new Date(apt.endTime);
+      return aptStart < slotEndForDay && aptEnd > slotStartForDay;
+    });
   }
 
   const weekDays = getWeekDays();
   const timeSlots = generateTimeSlots();
+
+  const populated = appointments
+    .map((a) => appointmentService.getPopulatedAppointment(a))
+    .filter((p): p is NonNullable<typeof p> => !!p);
+
+  const [selected, setSelected] = useState<PopulatedAppointment | null>(null);
 
   return (
     <div className="week-view">
@@ -103,53 +148,87 @@ export function WeekView({ appointments, doctor, weekStartDate }: WeekViewProps)
 
       {/* Week grid - may need horizontal scroll on mobile */}
       <div className="border border-gray-200 rounded-lg overflow-x-auto">
-        {/* TODO: Implement the week grid */}
-        <div className="text-center text-gray-500 py-12">
-          <p>Week View Grid Goes Here</p>
-          <p className="text-sm mt-2">
-            Implement 7-day grid (Mon-Sun) with time slots
-          </p>
-
-          {/* Placeholder to show appointments exist */}
-          {appointments.length > 0 && (
-            <div className="mt-4">
-              <p className="text-sm font-medium">
-                {appointments.length} appointment(s) for this week
-              </p>
-            </div>
-          )}
-        </div>
-
-        {/* TODO: Replace above with actual grid implementation */}
-        {/* Example structure:
-        <table className="min-w-full">
-          <thead>
-            <tr>
-              <th className="w-20 p-2 text-xs bg-gray-50">Time</th>
-              {weekDays.map((day, index) => (
-                <th key={index} className="p-2 text-xs bg-gray-50 border-l">
-                  <div className="font-semibold">{format(day, 'EEE')}</div>
-                  <div className="text-gray-600">{format(day, 'MMM d')}</div>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {timeSlots.map((slot, slotIndex) => (
-              <tr key={slotIndex} className="border-t">
-                <td className="p-2 text-xs text-gray-600">{slot.label}</td>
-                {weekDays.map((day, dayIndex) => (
-                  <td key={dayIndex} className="p-1 border-l align-top min-h-[60px]">
-                    {getAppointmentsForDayAndSlot(day, slot.start).map(apt => (
-                      <AppointmentCard key={apt.id} appointment={apt} compact />
-                    ))}
-                  </td>
-                ))}
-              </tr>
+        <div className="min-w-[700px] sm:min-w-[900px] min-h-[40px]">
+          {/* Header: times + days */}
+            <div className="grid grid-cols-[74px_repeat(7,1fr)] md:grid-cols-[80px_repeat(7,1fr)] items-center h-auto bg-gray-50 border-b">
+            <div className="p-2 text-xs text-gray-600">Time</div>
+              {weekDays.map((d, i) => (
+              <div key={i} className="p-2 text-sm font-semibold text-gray-800 border-l">
+                <div className="truncate">{d.toLocaleDateString(undefined, { weekday: 'short' })}</div>
+                <div className="text-xs text-gray-600 truncate">{d.toLocaleDateString()}</div>
+              </div>
             ))}
-          </tbody>
-        </table>
-        */}
+          </div>
+
+          {/* Body: time rows */}
+          <div>
+            {timeSlots.map((slot, slotIndex) => (
+              <div key={slotIndex} className="grid grid-cols-[80px_repeat(7,1fr)] items-start border-t min-h-[48px]">
+                <div className="p-2 text-xs text-gray-600">{slot.label}</div>
+
+                {weekDays.map((day, dayIndex) => {
+                  const cellApts = getAppointmentsForDayAndSlot(day, new Date(slot.start));
+
+                  return (
+                    <div key={dayIndex} className="p-1 border-l relative min-h-[48px]">
+                      {cellApts.map((apt) => {
+                        const pop = populated.find((p) => p.id === apt.id);
+                        const typeInfo = APPOINTMENT_TYPE_CONFIG[apt.type];
+
+                        // compute top/height relative to slot
+                        // Align the slot start/end to this day so overlap math uses correct dates
+                        const slotStartForDay = new Date(day);
+                        slotStartForDay.setHours(new Date(slot.start).getHours(), new Date(slot.start).getMinutes(), 0, 0);
+                        const slotEndForDay = new Date(slotStartForDay);
+                        slotEndForDay.setMinutes(slotEndForDay.getMinutes() + DEFAULT_CALENDAR_CONFIG.slotDuration);
+
+                        const slotStart = slotStartForDay.getTime();
+                        const slotEnd = slotEndForDay.getTime();
+                        const overlapStart = Math.max(slotStart, new Date(apt.startTime).getTime());
+                        const overlapEnd = Math.min(slotEnd, new Date(apt.endTime).getTime());
+                        const durationMinutes = (overlapEnd - overlapStart) / 60000;
+                        const totalSlotMinutes = (slotEnd - slotStart) / 60000;
+                        const topPercent = ((overlapStart - slotStart) / (slotEnd - slotStart)) * 100;
+                        const heightPercent = (durationMinutes / totalSlotMinutes) * 100;
+
+                        const startLabel = new Date(apt.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                        const endLabel = new Date(apt.endTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                        return (
+                          <div
+                            key={apt.id}
+                            role="button"
+                            tabIndex={0}
+                            onClick={() => setSelected(pop ?? null)}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter' || e.key === ' ') setSelected(pop ?? null);
+                            }}
+                            className="absolute left-1 right-1 cursor-pointer overflow-hidden"
+                            style={{
+                              top: `${topPercent}%`,
+                              height: `${Math.max(heightPercent, 8)}%`,
+                              background: typeInfo.color,
+                              color: '#fff',
+                              borderRadius: 6,
+                              padding: '6px 6px',
+                              boxSizing: 'border-box',
+                              minHeight: 40,
+                            }}
+                          >
+                            <div className="flex flex-col h-full justify-between overflow-hidden">
+                              <div className="text-[11px] font-semibold leading-tight break-words">{pop?.patient.name ?? 'Unknown'}</div>
+                              <div className="text-[10px] opacity-90 leading-snug break-words">{startLabel} - {endLabel} • {typeInfo.label}</div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* Empty state */}

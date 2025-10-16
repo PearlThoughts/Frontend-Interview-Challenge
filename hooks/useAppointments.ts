@@ -61,25 +61,47 @@ export function useAppointments(params: UseAppointmentsParams): UseAppointmentsR
 
   // TODO: Fetch doctor data
   const doctor = useMemo(() => {
-    // Implement: Get doctor by ID
-    // return appointmentService.getDoctorById(doctorId);
-    return undefined;
+    return appointmentService.getDoctorById(doctorId);
   }, [doctorId]);
 
   // TODO: Fetch appointments when dependencies change
   useEffect(() => {
-    // Implement: Fetch appointments
-    // Consider:
-    // - If startDate and endDate are provided, use date range
-    // - Otherwise, use single date
-    // - Set loading state
-    // - Handle errors
-    // - Set appointments
+    let mounted = true;
 
-    console.log('TODO: Fetch appointments for', { doctorId, date, startDate, endDate });
+    async function fetchAppointments() {
+      setLoading(true);
+      setError(null);
 
-    // Placeholder - remove when implementing
-    setLoading(false);
+      try {
+        let data: Appointment[] = [];
+
+        if (startDate && endDate) {
+          data = appointmentService.getAppointmentsByDoctorAndDateRange(
+            doctorId,
+            startDate,
+            endDate
+          );
+        } else {
+          data = appointmentService.getAppointmentsByDoctorAndDate(doctorId, date);
+        }
+
+        if (mounted) {
+          setAppointments(data);
+          setLoading(false);
+        }
+      } catch (err: any) {
+        if (mounted) {
+          setError(err instanceof Error ? err : new Error(String(err)));
+          setLoading(false);
+        }
+      }
+    }
+
+    fetchAppointments();
+
+    return () => {
+      mounted = false;
+    };
   }, [doctorId, date, startDate, endDate]);
 
   return {

@@ -19,6 +19,20 @@ import { appointmentService } from '@/services/appointmentService';
 /**
  * Hook parameters
  */
+export function useAppointments(doctorId: string, date: Date, view: "day" | "week") {
+  const [appointments, setAppointments] = useState<Appointment[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    setLoading(true);
+    const data = view === "day"
+      ? appointmentService.getAppointmentsByDoctorAndDate(doctorId, date)
+      : appointmentService.getAppointmentsByDoctorAndWeek(doctorId, date);
+    setAppointments(data);
+    setLoading(false);
+  }, [doctorId, date, view]);
+
+  
 interface UseAppointmentsParams {
   doctorId: string;
   date: Date;
@@ -30,6 +44,12 @@ interface UseAppointmentsParams {
 /**
  * Hook return value
  */
+
+  return { appointments, loading };
+}
+
+
+
 interface UseAppointmentsReturn {
   appointments: Appointment[];
   doctor: Doctor | undefined;

@@ -27,6 +27,16 @@ import {
  * Provides methods to access and manipulate appointment data.
  * This is where you abstract data access from your components.
  */
+
+class AppointmentService {
+  getAppointmentsByDoctorAndDate(doctorId: string, date: Date): Appointment[] {
+    return appointments.filter(a => 
+      a.doctorId === doctorId &&
+      new Date(a.startTime).toDateString() === date.toDateString()
+    );
+  }
+
+  
 export class AppointmentService {
   /**
    * Get all appointments for a specific doctor
@@ -51,7 +61,14 @@ export class AppointmentService {
     // Hint: You'll need to compare dates properly (same day, ignoring time)
     throw new Error('Not implemented - getAppointmentsByDoctorAndDate');
   }
-
+getAppointmentsByDoctorAndWeek(doctorId: string, startDate: Date): Appointment[] {
+    const endDate = new Date(startDate);
+    endDate.setDate(startDate.getDate() + 7);
+    return appointments.filter(a =>
+      a.doctorId === doctorId &&
+      new Date(a.startTime) >= startDate &&
+      new Date(a.startTime) <= endDate
+    );
   /**
    * Get appointments for a specific doctor within a date range (for week view)
    *

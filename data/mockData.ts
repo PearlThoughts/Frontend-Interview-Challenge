@@ -154,32 +154,32 @@ function getEndTime(startTime: string, durationMinutes: number): string {
  */
 export const MOCK_APPOINTMENTS: Appointment[] = [
   // Monday - Dr. Sarah Chen
-  { id: 'apt-1', patientId: 'pat-1', doctorId: 'doc-1', type: 'checkup', startTime: getWeekDate(0, 9, 0), endTime: getEndTime(getWeekDate(0, 9, 0), 30), status: 'scheduled' },
-  { id: 'apt-2', patientId: 'pat-2', doctorId: 'doc-1', type: 'consultation', startTime: getWeekDate(0, 10, 0), endTime: getEndTime(getWeekDate(0, 10, 0), 60), status: 'scheduled' },
+  { id: 'apt-1', patientId: 'pat-1', doctorId: 'doc-1', type: 'checkup', startTime: getWeekDate(0, 9, 0), endTime: getEndTime(getWeekDate(0, 9, 0), 30), status: 'scheduled', notes: 'Routine annual checkup. Fasting blood work results available.' },
+  { id: 'apt-2', patientId: 'pat-2', doctorId: 'doc-1', type: 'consultation', startTime: getWeekDate(0, 10, 0), endTime: getEndTime(getWeekDate(0, 10, 0), 60), status: 'scheduled', notes: 'Discuss recent chest pain episodes; bring prior ECG.' },
   { id: 'apt-3', patientId: 'pat-3', doctorId: 'doc-1', type: 'follow-up', startTime: getWeekDate(0, 11, 30), endTime: getEndTime(getWeekDate(0, 11, 30), 30), status: 'scheduled' },
-  { id: 'apt-4', patientId: 'pat-4', doctorId: 'doc-1', type: 'procedure', startTime: getWeekDate(0, 13, 0), endTime: getEndTime(getWeekDate(0, 13, 0), 90), status: 'scheduled' },
+  { id: 'apt-4', patientId: 'pat-4', doctorId: 'doc-1', type: 'procedure', startTime: getWeekDate(0, 13, 0), endTime: getEndTime(getWeekDate(0, 13, 0), 90), status: 'scheduled', notes: 'Minor in-office procedure; patient to fast 6 hours prior.' },
   { id: 'apt-5', patientId: 'pat-5', doctorId: 'doc-1', type: 'checkup', startTime: getWeekDate(0, 15, 0), endTime: getEndTime(getWeekDate(0, 15, 0), 30), status: 'scheduled' },
 
   // Monday - Dr. Michael Rodriguez
-  { id: 'apt-6', patientId: 'pat-6', doctorId: 'doc-2', type: 'checkup', startTime: getWeekDate(0, 8, 0), endTime: getEndTime(getWeekDate(0, 8, 0), 30), status: 'scheduled' },
-  { id: 'apt-7', patientId: 'pat-7', doctorId: 'doc-2', type: 'consultation', startTime: getWeekDate(0, 9, 0), endTime: getEndTime(getWeekDate(0, 9, 0), 60), status: 'scheduled' },
+  { id: 'apt-6', patientId: 'pat-6', doctorId: 'doc-2', type: 'checkup', startTime: getWeekDate(0, 8, 0), endTime: getEndTime(getWeekDate(0, 8, 0), 30), status: 'scheduled', notes: '6-month pediatric check; vaccination record updated.' },
+  { id: 'apt-7', patientId: 'pat-7', doctorId: 'doc-2', type: 'consultation', startTime: getWeekDate(0, 9, 0), endTime: getEndTime(getWeekDate(0, 9, 0), 60), status: 'scheduled', notes: 'New patient consult — brings referral and prior records.' },
   { id: 'apt-8', patientId: 'pat-8', doctorId: 'doc-2', type: 'follow-up', startTime: getWeekDate(0, 11, 0), endTime: getEndTime(getWeekDate(0, 11, 0), 30), status: 'scheduled' },
   { id: 'apt-9', patientId: 'pat-9', doctorId: 'doc-2', type: 'checkup', startTime: getWeekDate(0, 14, 0), endTime: getEndTime(getWeekDate(0, 14, 0), 30), status: 'scheduled' },
 
   // Monday - Dr. Emily Johnson
-  { id: 'apt-10', patientId: 'pat-10', doctorId: 'doc-3', type: 'checkup', startTime: getWeekDate(0, 10, 0), endTime: getEndTime(getWeekDate(0, 10, 0), 30), status: 'scheduled' },
+  { id: 'apt-10', patientId: 'pat-10', doctorId: 'doc-3', type: 'checkup', startTime: getWeekDate(0, 10, 0), endTime: getEndTime(getWeekDate(0, 10, 0), 30), status: 'scheduled', notes: 'Follow-up for hypertension; bring current meds list.' },
   { id: 'apt-11', patientId: 'pat-11', doctorId: 'doc-3', type: 'consultation', startTime: getWeekDate(0, 11, 0), endTime: getEndTime(getWeekDate(0, 11, 0), 60), status: 'scheduled' },
   { id: 'apt-12', patientId: 'pat-12', doctorId: 'doc-3', type: 'follow-up', startTime: getWeekDate(0, 13, 0), endTime: getEndTime(getWeekDate(0, 13, 0), 30), status: 'scheduled' },
   { id: 'apt-13', patientId: 'pat-13', doctorId: 'doc-3', type: 'checkup', startTime: getWeekDate(0, 15, 0), endTime: getEndTime(getWeekDate(0, 15, 0), 30), status: 'scheduled' },
 
   // Tuesday - Dr. Sarah Chen
-  { id: 'apt-14', patientId: 'pat-14', doctorId: 'doc-1', type: 'consultation', startTime: getWeekDate(1, 9, 30), endTime: getEndTime(getWeekDate(1, 9, 30), 60), status: 'scheduled' },
+  { id: 'apt-14', patientId: 'pat-14', doctorId: 'doc-1', type: 'consultation', startTime: getWeekDate(1, 9, 30), endTime: getEndTime(getWeekDate(1, 9, 30), 60), status: 'scheduled', notes: 'Pre-op consultation for minor surgery.' },
   { id: 'apt-15', patientId: 'pat-15', doctorId: 'doc-1', type: 'checkup', startTime: getWeekDate(1, 11, 0), endTime: getEndTime(getWeekDate(1, 11, 0), 30), status: 'scheduled' },
   { id: 'apt-16', patientId: 'pat-16', doctorId: 'doc-1', type: 'follow-up', startTime: getWeekDate(1, 14, 0), endTime: getEndTime(getWeekDate(1, 14, 0), 30), status: 'scheduled' },
   { id: 'apt-17', patientId: 'pat-17', doctorId: 'doc-1', type: 'checkup', startTime: getWeekDate(1, 16, 0), endTime: getEndTime(getWeekDate(1, 16, 0), 30), status: 'scheduled' },
 
   // Tuesday - Dr. Michael Rodriguez
-  { id: 'apt-18', patientId: 'pat-18', doctorId: 'doc-2', type: 'checkup', startTime: getWeekDate(1, 8, 30), endTime: getEndTime(getWeekDate(1, 8, 30), 30), status: 'scheduled' },
+  { id: 'apt-18', patientId: 'pat-18', doctorId: 'doc-2', type: 'checkup', startTime: getWeekDate(1, 8, 30), endTime: getEndTime(getWeekDate(1, 8, 30), 30), status: 'scheduled', notes: 'Routine growth check; parent to bring growth chart.' },
   { id: 'apt-19', patientId: 'pat-19', doctorId: 'doc-2', type: 'consultation', startTime: getWeekDate(1, 10, 0), endTime: getEndTime(getWeekDate(1, 10, 0), 60), status: 'scheduled' },
   { id: 'apt-20', patientId: 'pat-20', doctorId: 'doc-2', type: 'follow-up', startTime: getWeekDate(1, 13, 0), endTime: getEndTime(getWeekDate(1, 13, 0), 30), status: 'scheduled' },
 
@@ -190,36 +190,36 @@ export const MOCK_APPOINTMENTS: Appointment[] = [
   { id: 'apt-24', patientId: 'pat-24', doctorId: 'doc-3', type: 'checkup', startTime: getWeekDate(1, 16, 30), endTime: getEndTime(getWeekDate(1, 16, 30), 30), status: 'scheduled' },
 
   // Wednesday - Dr. Sarah Chen
-  { id: 'apt-25', patientId: 'pat-25', doctorId: 'doc-1', type: 'procedure', startTime: getWeekDate(2, 9, 0), endTime: getEndTime(getWeekDate(2, 9, 0), 90), status: 'scheduled' },
+  { id: 'apt-25', patientId: 'pat-25', doctorId: 'doc-1', type: 'procedure', startTime: getWeekDate(2, 9, 0), endTime: getEndTime(getWeekDate(2, 9, 0), 90), status: 'scheduled', notes: 'Cardiac stress test scheduled; patient advised no caffeine.' },
   { id: 'apt-26', patientId: 'pat-26', doctorId: 'doc-1', type: 'consultation', startTime: getWeekDate(2, 11, 0), endTime: getEndTime(getWeekDate(2, 11, 0), 60), status: 'scheduled' },
   { id: 'apt-27', patientId: 'pat-27', doctorId: 'doc-1', type: 'checkup', startTime: getWeekDate(2, 13, 30), endTime: getEndTime(getWeekDate(2, 13, 30), 30), status: 'scheduled' },
   { id: 'apt-28', patientId: 'pat-28', doctorId: 'doc-1', type: 'follow-up', startTime: getWeekDate(2, 15, 30), endTime: getEndTime(getWeekDate(2, 15, 30), 30), status: 'scheduled' },
 
   // Wednesday - Dr. Michael Rodriguez
-  { id: 'apt-29', patientId: 'pat-29', doctorId: 'doc-2', type: 'checkup', startTime: getWeekDate(2, 8, 0), endTime: getEndTime(getWeekDate(2, 8, 0), 30), status: 'scheduled' },
+  { id: 'apt-29', patientId: 'pat-29', doctorId: 'doc-2', type: 'checkup', startTime: getWeekDate(2, 8, 0), endTime: getEndTime(getWeekDate(2, 8, 0), 30), status: 'scheduled', notes: 'Post-vaccination check — observe for reactions.' },
   { id: 'apt-30', patientId: 'pat-30', doctorId: 'doc-2', type: 'consultation', startTime: getWeekDate(2, 9, 30), endTime: getEndTime(getWeekDate(2, 9, 30), 60), status: 'scheduled' },
   { id: 'apt-31', patientId: 'pat-31', doctorId: 'doc-2', type: 'follow-up', startTime: getWeekDate(2, 12, 0), endTime: getEndTime(getWeekDate(2, 12, 0), 30), status: 'scheduled' },
   { id: 'apt-32', patientId: 'pat-32', doctorId: 'doc-2', type: 'checkup', startTime: getWeekDate(2, 14, 30), endTime: getEndTime(getWeekDate(2, 14, 30), 30), status: 'scheduled' },
 
   // Thursday - Dr. Sarah Chen
-  { id: 'apt-33', patientId: 'pat-33', doctorId: 'doc-1', type: 'checkup', startTime: getWeekDate(3, 9, 0), endTime: getEndTime(getWeekDate(3, 9, 0), 30), status: 'scheduled' },
+  { id: 'apt-33', patientId: 'pat-33', doctorId: 'doc-1', type: 'checkup', startTime: getWeekDate(3, 9, 0), endTime: getEndTime(getWeekDate(3, 9, 0), 30), status: 'scheduled', notes: 'Routine follow-up; review blood pressure logs.' },
   { id: 'apt-34', patientId: 'pat-34', doctorId: 'doc-1', type: 'consultation', startTime: getWeekDate(3, 10, 30), endTime: getEndTime(getWeekDate(3, 10, 30), 60), status: 'scheduled' },
   { id: 'apt-35', patientId: 'pat-35', doctorId: 'doc-1', type: 'procedure', startTime: getWeekDate(3, 13, 0), endTime: getEndTime(getWeekDate(3, 13, 0), 90), status: 'scheduled' },
   { id: 'apt-36', patientId: 'pat-36', doctorId: 'doc-1', type: 'follow-up', startTime: getWeekDate(3, 15, 30), endTime: getEndTime(getWeekDate(3, 15, 30), 30), status: 'scheduled' },
 
   // Thursday - Dr. Michael Rodriguez
-  { id: 'apt-37', patientId: 'pat-37', doctorId: 'doc-2', type: 'checkup', startTime: getWeekDate(3, 8, 30), endTime: getEndTime(getWeekDate(3, 8, 30), 30), status: 'scheduled' },
+  { id: 'apt-37', patientId: 'pat-37', doctorId: 'doc-2', type: 'checkup', startTime: getWeekDate(3, 8, 30), endTime: getEndTime(getWeekDate(3, 8, 30), 30), status: 'scheduled', notes: 'Well-child visit; confirm immunization status.' },
   { id: 'apt-38', patientId: 'pat-38', doctorId: 'doc-2', type: 'consultation', startTime: getWeekDate(3, 10, 0), endTime: getEndTime(getWeekDate(3, 10, 0), 60), status: 'scheduled' },
   { id: 'apt-39', patientId: 'pat-39', doctorId: 'doc-2', type: 'follow-up', startTime: getWeekDate(3, 13, 30), endTime: getEndTime(getWeekDate(3, 13, 30), 30), status: 'scheduled' },
 
   // Thursday - Dr. Emily Johnson
-  { id: 'apt-40', patientId: 'pat-40', doctorId: 'doc-3', type: 'checkup', startTime: getWeekDate(3, 10, 0), endTime: getEndTime(getWeekDate(3, 10, 0), 30), status: 'scheduled' },
+  { id: 'apt-40', patientId: 'pat-40', doctorId: 'doc-3', type: 'checkup', startTime: getWeekDate(3, 10, 0), endTime: getEndTime(getWeekDate(3, 10, 0), 30), status: 'scheduled', notes: 'Annual wellness visit; update med history.' },
   { id: 'apt-41', patientId: 'pat-41', doctorId: 'doc-3', type: 'consultation', startTime: getWeekDate(3, 11, 30), endTime: getEndTime(getWeekDate(3, 11, 30), 60), status: 'scheduled' },
   { id: 'apt-42', patientId: 'pat-42', doctorId: 'doc-3', type: 'follow-up', startTime: getWeekDate(3, 14, 0), endTime: getEndTime(getWeekDate(3, 14, 0), 30), status: 'scheduled' },
   { id: 'apt-43', patientId: 'pat-43', doctorId: 'doc-3', type: 'checkup', startTime: getWeekDate(3, 16, 0), endTime: getEndTime(getWeekDate(3, 16, 0), 30), status: 'scheduled' },
 
   // Friday - Dr. Sarah Chen
-  { id: 'apt-44', patientId: 'pat-44', doctorId: 'doc-1', type: 'checkup', startTime: getWeekDate(4, 9, 0), endTime: getEndTime(getWeekDate(4, 9, 0), 30), status: 'scheduled' },
+  { id: 'apt-44', patientId: 'pat-44', doctorId: 'doc-1', type: 'checkup', startTime: getWeekDate(4, 9, 0), endTime: getEndTime(getWeekDate(4, 9, 0), 30), status: 'scheduled', notes: 'Follow-up: medication adjustment review.' },
   { id: 'apt-45', patientId: 'pat-45', doctorId: 'doc-1', type: 'consultation', startTime: getWeekDate(4, 10, 30), endTime: getEndTime(getWeekDate(4, 10, 30), 60), status: 'scheduled' },
   { id: 'apt-46', patientId: 'pat-46', doctorId: 'doc-1', type: 'follow-up', startTime: getWeekDate(4, 13, 0), endTime: getEndTime(getWeekDate(4, 13, 0), 30), status: 'scheduled' },
 

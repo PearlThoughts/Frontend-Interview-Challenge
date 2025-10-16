@@ -1,8 +1,10 @@
+
 # Frontend Challenge Submission
 
-**Candidate Name:** [Your Name]
-**Date:** [Submission Date]
-**Time Spent:** [Total hours]
+**Candidate Name:** Adil
+**Date:** 16/10/2025
+
+**Time Spent:** 4
 
 ---
 
@@ -11,16 +13,18 @@
 Mark which features you completed:
 
 ### Core Features
-- [ ] Day View calendar (time slots 8 AM - 6 PM)
-- [ ] Week View calendar (7-day grid)
-- [ ] Doctor selector dropdown
-- [ ] Appointment rendering with correct positioning
-- [ ] Color-coding by appointment type
-- [ ] Service layer implementation
-- [ ] Custom hooks (headless pattern)
-- [ ] Component composition
+
+- [+] Day View calendar (time slots 8 AM - 6 PM)
+- [+] Week View calendar (7-day grid)
+- [+] Doctor selector dropdown
+- [+] Appointment rendering with correct positioning
+- [+] Color-coding by appointment type
+- [+] Service layer implementation
+- [+] Custom hooks (headless pattern)
+- [+] Component composition
 
 ### Bonus Features (if any)
+
 - [ ] Current time indicator
 - [ ] Responsive design (mobile-friendly)
 - [ ] Empty states
@@ -39,7 +43,7 @@ Mark which features you completed:
 
 Describe your component hierarchy:
 
-```
+```text
 Example:
 ScheduleView (main container)
 ├── DoctorSelector (doctor dropdown)
@@ -51,7 +55,8 @@ ScheduleView (main container)
 ```
 
 **Your structure:**
-```
+
+```text
 [Describe your component tree]
 ```
 
@@ -64,6 +69,7 @@ ScheduleView (main container)
 ### State Management
 
 **What state management approach did you use?**
+
 - [ ] useState + useEffect only
 - [ ] Custom hooks (headless pattern)
 - [ ] React Context
@@ -127,6 +133,7 @@ ScheduleView (main container)
 ### Responsive Design
 
 **Is your calendar mobile-friendly?**
+
 - [ ] Yes, fully responsive
 - [ ] Partially (some responsive elements)
 - [ ] No (desktop only)
@@ -142,6 +149,7 @@ ScheduleView (main container)
 ### Code Quality
 
 **Did you run these checks?**
+
 - [ ] `npm run lint` - No errors
 - [ ] `npm run type-check` - No TypeScript errors
 - [ ] `npm run build` - Builds successfully
@@ -150,6 +158,7 @@ ScheduleView (main container)
 ### Testing Approach
 
 **Did you write any tests?**
+
 - [ ] Yes (describe below)
 - [ ] No (ran out of time)
 
@@ -242,9 +251,11 @@ Example: "I chose to use a simple array filter for appointments instead of imple
 ## 📚 Libraries & Tools Used
 
 ### Third-Party Libraries
+
 Did you use any additional libraries beyond what was provided?
 
 **Calendar/UI Libraries:**
+
 - [ ] react-big-calendar
 - [ ] FullCalendar
 - [ ] shadcn/ui
@@ -253,6 +264,7 @@ Did you use any additional libraries beyond what was provided?
 - [ ] Other: _________________
 
 **Utility Libraries:**
+
 - [ ] lodash
 - [ ] ramda
 - [ ] Other: _________________
@@ -266,6 +278,7 @@ Did you use any additional libraries beyond what was provided?
 ### AI Tools & Documentation
 
 **AI Coding Assistants:**
+
 - [ ] GitHub Copilot
 - [ ] ChatGPT
 - [ ] Claude
@@ -273,12 +286,14 @@ Did you use any additional libraries beyond what was provided?
 
 **How did you use AI tools?**
 
-[Be honest - we understand AI is a normal part of modern development. What we want to know:
+[Be honest - we understand AI is a normal part of modern development. What we want to know:]
+
 - What tasks did you use AI for? (boilerplate, debugging, architecture advice, etc.)
 - How did you validate and understand AI-generated code?
-- What did you modify or customize from AI suggestions?]
+- What did you modify or customize from AI suggestions?
 
 **Documentation & Resources:**
+
 - [ ] React documentation
 - [ ] Next.js documentation
 - [ ] date-fns documentation
